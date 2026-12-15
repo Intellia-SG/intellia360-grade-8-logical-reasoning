@@ -10,7 +10,7 @@ export default function Mascot({ mood = 'curious', size = 'medium' }) {
         width: dim,
         height: dim,
         borderRadius: '50%',
-        background: 'radial-gradient(circle at 30% 30%, #2d1b69, #120933)',
+        background: 'radial-gradient(circle at 30% 30%, #3b2d6b, #141038)',
         border: `2.5px solid ${eyeColor}`,
         boxShadow: `0 0 18px ${eyeColor}55`,
         display: 'flex',
@@ -18,31 +18,46 @@ export default function Mascot({ mood = 'curious', size = 'medium' }) {
         justifyContent: 'center',
         flexShrink: 0,
       }}
-      aria-label={`Nova mascot (${mood})`}
+      aria-label={`Robot-ant mascot (${mood})`}
     >
-      <svg width={dim * 0.72} height={dim * 0.72} viewBox="0 0 64 64">
-        <line x1="32" y1="6" x2="32" y2="14" stroke="#ffd54f" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="32" cy="5" r="3.5" fill="#ffd54f" />
-        <rect x="12" y="14" width="40" height="36" rx="14" fill="#1e144b" stroke="#a78bfa" strokeWidth="2.5" />
-        <rect x="17" y="21" width="30" height="17" rx="7" fill="#090520" />
+      <svg width={dim * 0.78} height={dim * 0.78} viewBox="0 0 64 64">
+        {/* Dual Ant Antennae */}
+        <path d="M24 18 Q18 8 13 10" fill="none" stroke="#cbd5e1" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M40 18 Q46 8 51 10" fill="none" stroke="#cbd5e1" strokeWidth="2.4" strokeLinecap="round" />
+        <circle cx="13" cy="10" r="2.6" fill={eyeColor} />
+        <circle cx="51" cy="10" r="2.6" fill={eyeColor} />
+
+        {/* Silver Metallic Head */}
+        <ellipse cx="32" cy="30" rx="18" ry="15" fill="#94a3b8" stroke="#e2e8f0" strokeWidth="2" />
+        <rect x="17" y="21" width="30" height="15" rx="7.5" fill="#0f172a" />
+
+        {/* Glowing Cyan Eyes */}
         {mood === 'celebrating' ? (
           <>
-            <path d="M21 30 Q24 25 27 30" fill="none" stroke={eyeColor} strokeWidth="2.8" strokeLinecap="round" />
-            <path d="M37 30 Q40 25 43 30" fill="none" stroke={eyeColor} strokeWidth="2.8" strokeLinecap="round" />
+            <path d="M21 29 Q24.5 24 28 29" fill="none" stroke={eyeColor} strokeWidth="2.8" strokeLinecap="round" />
+            <path d="M36 29 Q39.5 24 43 29" fill="none" stroke={eyeColor} strokeWidth="2.8" strokeLinecap="round" />
           </>
         ) : (
           <>
-            <circle cx="24" cy="29.5" r="3.2" fill={eyeColor} />
-            <circle cx="40" cy="29.5" r="3.2" fill={eyeColor} />
+            <circle cx="24.5" cy="28.5" r="3.6" fill={eyeColor} />
+            <circle cx="39.5" cy="28.5" r="3.6" fill={eyeColor} />
+            <circle cx="25.5" cy="27.5" r="1.2" fill="#ffffff" />
+            <circle cx="40.5" cy="27.5" r="1.2" fill="#ffffff" />
           </>
         )}
+
+        {/* Smile */}
         <path
-          d={mood === 'thinking' ? 'M26 43 L38 43' : 'M24 41 Q32 47 40 41'}
+          d={mood === 'thinking' ? 'M26 40 L38 40' : 'M25 38 Q32 43 39 38'}
           fill="none"
-          stroke="#ffd54f"
-          strokeWidth="2.6"
+          stroke="#e2e8f0"
+          strokeWidth="2.4"
           strokeLinecap="round"
         />
+
+        {/* Metallic Neck & Chest */}
+        <rect x="24" y="45" width="16" height="10" rx="4" fill="#64748b" stroke="#cbd5e1" strokeWidth="1.5" />
+        <circle cx="32" cy="50" r="2.2" fill={eyeColor} />
       </svg>
     </div>
   );
