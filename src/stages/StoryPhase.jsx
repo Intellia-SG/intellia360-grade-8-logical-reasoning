@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
 import Mascot from '../components/Mascot.jsx';
 import { AUDIO_MAP } from '../audioMap.js';
 import { narrate, stopNarration, playClick } from '../audio.js';
+import { isImageReady, preloadImage, preloadStoryImages } from '../utils/imagePreloader.js';
 
 const STORY_SLIDES = [
   {
@@ -110,6 +111,31 @@ const STORY_SLIDES = [
 export function StoryPhase({ muted, wonderVote, onDone }) {
   const [panelIdx, setPanelIdx] = useState(0);
   const slide = STORY_SLIDES[panelIdx];
+  const imgRef = useRef(null);
+  const [imgLoaded, setImgLoaded] = useState(() => isImageReady(slide.image));
+
+  useEffect(() => {
+    preloadStoryImages(panelIdx);
+
+    if (isImageReady(slide.image)) {
+      setImgLoaded(true);
+      return;
+    }
+
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setImgLoaded(true);
+      return;
+    }
+
+    setImgLoaded(false);
+    let cancelled = false;
+    preloadImage(slide.image, { highPriority: true }).then(() => {
+      if (!cancelled) setImgLoaded(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [panelIdx, slide.image]);
 
   useEffect(() => {
     const audioData = AUDIO_MAP[slide.audioKey];
@@ -176,7 +202,18 @@ export function StoryPhase({ muted, wonderVote, onDone }) {
             </div>
 
             <div className="visual-graphic-container">
-              <img src={slide.image} alt={slide.title} className="story-panel-img" />
+              {!imgLoaded && <div className="story-img-skeleton" aria-hidden="true" />}
+              <img
+                ref={imgRef}
+                key={slide.id}
+                src={slide.image}
+                alt={slide.title}
+                decoding="async"
+                loading="eager"
+                onLoad={() => setImgLoaded(true)}
+                onError={() => setImgLoaded(true)}
+                className={`story-panel-img ${imgLoaded ? 'is-ready' : 'is-loading'}`}
+              />
             </div>
           </div>
 

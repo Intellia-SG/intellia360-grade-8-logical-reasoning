@@ -10,6 +10,7 @@ import { SimulatePhase } from './stages/SimulatePhase.jsx';
 import { PracticePhase } from './stages/PracticePhase.jsx';
 import { ReflectPhase } from './stages/ReflectPhase.jsx';
 import { BADGES, checkNewBadges } from './utils/badgeEngine.js';
+import { preloadStoryImages } from './utils/imagePreloader.js';
 
 const STORAGE_KEY = 'logicquest_state_v1';
 
@@ -133,6 +134,16 @@ export function App() {
   useEffect(() => {
     setMuted(!state.audioEnabled);
   }, [state.audioEnabled]);
+
+  useEffect(() => {
+    const startPreload = () => preloadStoryImages(0);
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(startPreload, { timeout: 600 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(startPreload, 150);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     try {
