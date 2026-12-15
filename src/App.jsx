@@ -147,8 +147,6 @@ export function App() {
       const firstBadge = BADGES.find(b => b.id === newIds[0]);
       if (firstBadge) {
         setToastBadge(firstBadge);
-        const timer = setTimeout(() => setToastBadge(null), 3500);
-        return () => clearTimeout(timer);
       }
     }
   }, [
@@ -159,6 +157,12 @@ export function App() {
     state.maxStreak,
     state.badges,
   ]);
+
+  useEffect(() => {
+    if (!toastBadge) return;
+    const timer = setTimeout(() => setToastBadge(null), 3500);
+    return () => clearTimeout(timer);
+  }, [toastBadge]);
 
   const toggleAudio = () => {
     unlockAudio();

@@ -226,13 +226,17 @@ function playSegment(seg, queueId) {
         }
       };
 
-      audio.play().catch(() => {
+      audio.play().catch((err) => {
         if (currentAudioElement === audio) {
           audio.onended = null;
           audio.onerror = null;
           currentAudioElement = null;
         }
         if (activePlayResolve === resolve) activePlayResolve = null;
+        if (err && err.name === 'NotAllowedError') {
+          resolve();
+          return;
+        }
         if (queueId === currentQueue && !audioMuted) {
           fallbackSpeech(seg, queueId).then(resolve);
         } else {
