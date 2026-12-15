@@ -380,23 +380,25 @@ export function AlphabetAnalogyLab() {
             {ALPHABET_RULER[selectedLetter]} = #{selectedLetter + 1} · Mirror = {ALPHABET_RULER[25 - selectedLetter]} (#{26 - selectedLetter})
           </span>
         </div>
-        <div className="grid grid-cols-13 gap-1" style={{ gridTemplateColumns: 'repeat(13, minmax(0, 1fr))' }}>
-          {ALPHABET_RULER.map((ch, idx) => (
-            <button
-              key={ch}
-              onClick={() => setSelectedLetter(idx)}
-              className={`py-1 rounded text-[10px] sm:text-[11px] font-mono font-black cursor-pointer transition ${
-                selectedLetter === idx
-                  ? 'bg-amber-400 text-slate-950 scale-105 shadow'
-                  : idx === 25 - selectedLetter
-                    ? 'bg-cyan-500/30 border border-cyan-400 text-cyan-200'
-                    : 'bg-white/10 text-slate-200 hover:bg-white/20'
-              }`}
-            >
-              <div>{ch}</div>
-              <div className="text-[9px] opacity-75">{idx + 1}</div>
-            </button>
-          ))}
+        <div className="w-full overflow-x-auto custom-scroll pb-1">
+          <div className="grid grid-cols-13 gap-1 w-full min-w-[340px]" style={{ gridTemplateColumns: 'repeat(13, minmax(0, 1fr))' }}>
+            {ALPHABET_RULER.map((ch, idx) => (
+              <button
+                key={ch}
+                onClick={() => setSelectedLetter(idx)}
+                className={`py-1 rounded text-[10px] sm:text-[11px] font-mono font-black cursor-pointer transition ${
+                  selectedLetter === idx
+                    ? 'bg-amber-400 text-slate-950 scale-105 shadow'
+                    : idx === 25 - selectedLetter
+                      ? 'bg-cyan-500/30 border border-cyan-400 text-cyan-200'
+                      : 'bg-white/10 text-slate-200 hover:bg-white/20'
+                }`}
+              >
+                <div>{ch}</div>
+                <div className="text-[9px] opacity-75">{idx + 1}</div>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

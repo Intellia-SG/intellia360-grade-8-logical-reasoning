@@ -126,8 +126,9 @@ export function SimulatePhase({
     updated[stationIdx] = true;
     setCompletedStations(updated);
 
-    if (stationIdx < 2) {
-      setStationIdx(stationIdx + 1);
+    const nextIncomplete = updated.findIndex(done => !done);
+    if (nextIncomplete !== -1) {
+      setStationIdx(nextIncomplete);
       setActIdx(0);
     } else {
       try {

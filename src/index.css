@@ -922,15 +922,31 @@ body {
   .story-content-wrapper { grid-template-columns: 1fr; }
   .mcq-options-grid { grid-template-columns: 1fr; }
   .journey-step-label { display: none; }
+  .journey-bar { gap: 6px; padding: 6px 14px; }
+  .journey-connector { width: 12px; }
 }
 
 @media (max-width: 600px) {
-  .main-stage { padding: 74px 12px 36px; }
+  .main-stage { padding: 72px 12px 36px; }
   .phase-card { padding: 18px; }
   .hero-main-title { font-size: 1.85rem; }
   .phase-cards-row { grid-template-columns: repeat(2, 1fr); }
   .cert-stats-row { grid-template-columns: 1fr; }
-  .home-btn { padding: 8px 14px; font-size: 0.9rem; }
+  .home-btn { padding: 8px 10px; top: 14px; left: 10px; }
+  .home-btn span { display: none; }
+  .journey-bar {
+    top: 14px;
+    left: 56px;
+    right: 10px;
+    transform: none;
+    max-width: none;
+    justify-content: space-between;
+    padding: 6px 10px;
+    gap: 4px;
+  }
+  .journey-step-dot { width: 28px; height: 28px; font-size: 0.85rem; }
+  .journey-connector { width: 8px; }
+  .journey-audio-btn { width: 28px; height: 28px; margin-left: 2px; }
 }
 
 .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }

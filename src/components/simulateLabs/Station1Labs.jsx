@@ -257,23 +257,25 @@ export function CrackCodeLab() {
         </div>
 
         {/* Full 26-letter Wheel Mapping (2 rows of 13) */}
-        <div className="grid grid-cols-13 gap-1 w-full" style={{ gridTemplateColumns: 'repeat(13, minmax(0, 1fr))' }}>
-          {FULL_ALPHABET.map(ch => {
-            const isTargetLetter = highlightSet.has(ch);
-            return (
-              <div
-                key={ch}
-                className={`rounded-md py-0.5 text-center font-mono text-[10px] sm:text-[11px] border ${
-                  isTargetLetter
-                    ? 'bg-amber-400/15 border-amber-400/60'
-                    : 'bg-[#1e1342] border-white/10'
-                }`}
-              >
-                <div className={isTargetLetter ? 'text-amber-200 font-black' : 'text-slate-300 font-bold'}>{ch}</div>
-                <div className="text-cyan-300 font-black">{shiftText(ch, dialShift)}</div>
-              </div>
-            );
-          })}
+        <div className="w-full overflow-x-auto custom-scroll pb-1">
+          <div className="grid grid-cols-13 gap-1 w-full min-w-[340px]" style={{ gridTemplateColumns: 'repeat(13, minmax(0, 1fr))' }}>
+            {FULL_ALPHABET.map(ch => {
+              const isTargetLetter = highlightSet.has(ch);
+              return (
+                <div
+                  key={ch}
+                  className={`rounded-md py-0.5 text-center font-mono text-[10px] sm:text-[11px] border ${
+                    isTargetLetter
+                      ? 'bg-amber-400/15 border-amber-400/60'
+                      : 'bg-[#1e1342] border-white/10'
+                  }`}
+                >
+                  <div className={isTargetLetter ? 'text-amber-200 font-black' : 'text-slate-300 font-bold'}>{ch}</div>
+                  <div className="text-cyan-300 font-black">{shiftText(ch, dialShift)}</div>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <div className={`text-xs font-mono font-bold px-3.5 py-1 rounded-full border ${

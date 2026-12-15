@@ -189,7 +189,11 @@ export function PracticePhase({
         onSelectWorld={(wIdx) => {
           playClick();
           stopNarration();
-          onSelectWorld(wIdx);
+          if (wIdx === currentWorld && worldComplete) {
+            handleRetryCurrentWorld();
+          } else {
+            onSelectWorld(wIdx);
+          }
         }}
       />
 
@@ -256,6 +260,7 @@ export function PracticePhase({
           </div>
 
           <QuestionRenderer
+            key={`${currentWorld}-${runKey}-${qIndex}`}
             question={currentQuestion}
             qIndex={qIndex}
             onAnswer={handleAnswer}
